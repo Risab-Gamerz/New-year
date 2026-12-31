@@ -58,10 +58,15 @@
   }
 
   html {
+    /* Declared dark-only so browser dark-mode repainting (Chrome auto-dark,
+       Samsung Internet force dark) leaves our palette and text colours alone. */
+    color-scheme: dark;
+    color-scheme: only dark;
     background: #03010c;
   }
 
   body {
+    color-scheme: inherit;
     margin: 0;
     overflow: hidden;
     background: #03010c;
