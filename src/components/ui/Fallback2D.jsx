@@ -57,7 +57,14 @@ export default function Fallback2D({ audio }) {
           <span className="heart-beat mt-8 text-4xl" aria-hidden="true">
             ❤
           </span>
-          <button type="button" className="btn-primary mt-7" onClick={() => scrollTo('#f-story')}>
+          <button
+            type="button"
+            className="btn-primary mt-7"
+            onClick={() => {
+              audio?.play?.();
+              scrollTo('#f-story');
+            }}
+          >
             Enter our little universe ✨
           </button>
           <p className="mt-8 max-w-md text-[0.68rem] uppercase tracking-[0.2em] text-[#ffe1d4]/50">

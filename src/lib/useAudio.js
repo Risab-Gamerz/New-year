@@ -7,12 +7,15 @@ const INITIAL_VOLUME = 0.72;
 /**
  * One shared audio element for the whole experience.
  * Audio never starts on its own: play() only runs after a click or tap.
+ *
+ * Playback deliberately bypasses Web Audio (no createMediaElementSource):
+ * routing the <audio> element through an AudioContext made the song silent on
+ * iOS (mute switch / suspended context) and in some embedded previews even
+ * though the element reported "playing". The element plays straight to the
+ * speakers and the visualizer uses a gentle synthetic pulse instead.
  */
 export function useAudio() {
   const audioRef = useRef(null);
-  const ctxRef = useRef(null);
-  const analyserRef = useRef(null);
-  const dataRef = useRef(null);
   const levelsRef = useRef({ level: 0, bass: 0 });
   const [state, setState] = useState({
     playing: false,
@@ -28,6 +31,7 @@ export function useAudio() {
     audio.loop = true;
     audio.preload = 'auto';
     audio.volume = INITIAL_VOLUME;
+    audio.setAttribute('playsinline', '');
     audioRef.current = audio;
 
     const onReady = () =>
@@ -60,16 +64,10 @@ export function useAudio() {
       audio.removeEventListener('ended', onPause);
       audio.src = '';
       audioRef.current = null;
-      try {
-        ctxRef.current?.close?.();
-      } catch {
-        /* ignore */
-      }
     };
   }, []);
 
-  // Smooth levels for the visualizer. Uses the analyser when available,
-  // and a gentle synthetic pulse otherwise.
+  // Smooth levels for the visualizer, driven by a gentle synthetic pulse.
   useEffect(() => {
     let raf = 0;
     const tick = () => {
@@ -77,24 +75,9 @@ export function useAudio() {
       let targetLevel = 0;
       let targetBass = 0;
       if (audio && !audio.paused && !audio.ended) {
-        const analyser = analyserRef.current;
-        const data = dataRef.current;
-        if (analyser && data) {
-          analyser.getByteFrequencyData(data);
-          const n = data.length;
-          const bassEnd = Math.max(2, Math.floor(n * 0.14));
-          const midEnd = Math.max(bassEnd + 1, Math.floor(n * 0.55));
-          let bassSum = 0;
-          let midSum = 0;
-          for (let i = 0; i < bassEnd; i += 1) bassSum += data[i];
-          for (let i = bassEnd; i < midEnd; i += 1) midSum += data[i];
-          targetBass = Math.min(1, bassSum / (bassEnd * 190));
-          targetLevel = Math.min(1, (bassSum + midSum) / ((bassEnd + midEnd - bassEnd) * 155));
-        } else {
-          const t = performance.now() / 1000;
-          targetLevel = 0.36 + 0.26 * Math.abs(Math.sin(t * 2.1)) + 0.12 * Math.abs(Math.sin(t * 5.3));
-          targetBass = 0.32 + 0.34 * Math.abs(Math.sin(t * 1.35));
-        }
+        const t = performance.now() / 1000;
+        targetLevel = 0.36 + 0.26 * Math.abs(Math.sin(t * 2.1)) + 0.12 * Math.abs(Math.sin(t * 5.3));
+        targetBass = 0.32 + 0.34 * Math.abs(Math.sin(t * 1.35));
       }
       const levels = levelsRef.current;
       const ease = targetLevel > levels.level ? 0.28 : 0.08;
@@ -106,23 +89,18 @@ export function useAudio() {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  const ensureGraph = useCallback(() => {
-    if (ctxRef.current || !audioRef.current) return;
+  const startPlayback = useCallback((audio) => {
+    let promise;
     try {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      const ctx = new Ctx();
-      const source = ctx.createMediaElementSource(audioRef.current);
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 256;
-      analyser.smoothingTimeConstant = 0.82;
-      source.connect(analyser);
-      analyser.connect(ctx.destination);
-      ctxRef.current = ctx;
-      analyserRef.current = analyser;
-      dataRef.current = new Uint8Array(analyser.frequencyBinCount);
+      promise = audio.play();
     } catch {
-      // The audio element still plays even if Web Audio is unavailable.
+      if (audio.error) setState((s) => ({ ...s, error: true, playing: false }));
+      return;
+    }
+    if (promise?.catch) {
+      promise.catch(() => {
+        if (audio.error) setState((s) => ({ ...s, error: true, playing: false }));
+      });
     }
   }, []);
 
@@ -133,19 +111,8 @@ export function useAudio() {
       setState((s) => ({ ...s, error: true }));
       return;
     }
-    ensureGraph();
-    try {
-      if (ctxRef.current?.state === 'suspended') ctxRef.current.resume().catch(() => {});
-    } catch {
-      /* ignore */
-    }
-    const promise = audio.play();
-    if (promise?.catch) {
-      promise.catch(() => {
-        if (audio.error) setState((s) => ({ ...s, error: true, playing: false }));
-      });
-    }
-  }, [ensureGraph]);
+    startPlayback(audio);
+  }, [startPlayback]);
 
   const pause = useCallback(() => {
     audioRef.current?.pause();
@@ -170,7 +137,8 @@ export function useAudio() {
     if (!audio) return;
     setState((s) => ({ ...s, error: false }));
     audio.load();
-  }, []);
+    startPlayback(audio);
+  }, [startPlayback]);
 
   return {
     ...state,

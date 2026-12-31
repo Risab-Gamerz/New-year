@@ -86,6 +86,7 @@ export default function App() {
   const useFallback = !webglOk || glFailed;
 
   const audio = useAudio();
+  const audioPlay = audio.play;
   const audioPause = audio.pause;
   const toastCounter = useRef(0);
   const pokeLineRef = useRef(0);
@@ -235,7 +236,12 @@ export default function App() {
     setQuality((current) => nextLowerQuality(current));
   }, []);
 
-  const enterUniverse = useCallback(() => transitionTo('story'), [transitionTo]);
+  // "ENTER OUR LITTLE UNIVERSE" is a real click, so it can start the song
+  // right away (the intro promises "Best with sound on").
+  const enterUniverse = useCallback(() => {
+    audioPlay();
+    transitionTo('story');
+  }, [audioPlay, transitionTo]);
   const goToMemories = useCallback(() => transitionTo('memories'), [transitionTo]);
   const goToMusic = useCallback(() => transitionTo('music'), [transitionTo]);
   const goToLetter = useCallback(() => transitionTo('letter'), [transitionTo]);
