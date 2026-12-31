@@ -82,7 +82,7 @@ export default function Fallback2D({ audio }) {
             ))}
           </div>
           <p className="mt-9 text-center font-cinzel text-[clamp(1.6rem,5vw,3.4rem)] font-bold tracking-[0.06em] title-gradient">
-            Chandrani &amp; Risab
+            Risab &amp; Chandrani
           </p>
         </section>
 
@@ -95,13 +95,13 @@ export default function Fallback2D({ audio }) {
                 key={photo.src}
                 className="m-0 rounded-2xl bg-gradient-to-br from-[#ffe4c0]/85 via-[#ff9fba]/75 to-[#c78d5c]/85 p-[2px] shadow-[0_18px_50px_rgba(0,0,0,0.45)]"
               >
-                <div className="overflow-hidden rounded-[0.95rem] bg-[#080312]">
+                <div className="flex justify-center overflow-hidden rounded-[0.95rem] bg-[#080312]">
                   <img
                     src={photo.src}
                     alt={photo.caption}
                     loading="lazy"
                     decoding="async"
-                    className="aspect-[3/2] w-full object-cover"
+                    className="block h-auto max-h-[70vh] w-auto max-w-full object-contain"
                   />
                   <figcaption className="px-4 py-4 text-center font-display text-[1.08rem] italic leading-snug text-[#fff0e6]">
                     {photo.caption}
@@ -173,7 +173,7 @@ export default function Fallback2D({ audio }) {
         {/* Finale */}
         <section className="flex min-h-[80dvh] flex-col items-center justify-center py-16 text-center">
           <p className="font-cinzel text-[clamp(1.5rem,5.2vw,4rem)] font-extrabold leading-tight tracking-[0.06em] title-gradient drop-shadow-[0_10px_28px_rgba(255,62,128,0.5)]">
-            CHANDRANI <span className="heart-beat inline-block text-[0.72em]">❤️</span> RISAB
+            RISAB <span className="heart-beat inline-block text-[0.72em]">❤️</span> CHANDRANI
           </p>
           <p className="finale-newyear">HAPPY NEW YEAR 2027</p>
           <p className="finale-love">I LOVE YOU, CHENU.</p>

@@ -62,7 +62,7 @@ export default function DateOverlay({ stage, onStart, onContinue }) {
               <p className="kicker text-shadow-strong">
                 Happy New Year, Chenu
               </p>
-              <h1 className="mt-2 font-script text-[clamp(2.4rem,7vw,5rem)] leading-[1.05] script-gradient drop-shadow-[0_12px_40px_rgba(255,80,145,0.38)]">
+              <h1 className="mt-2 text-balance font-script text-[clamp(2rem,6.4vw,4.8rem)] leading-[1.08] script-gradient drop-shadow-[0_12px_40px_rgba(255,80,145,0.38)]">
                 Our first fireworks together <span aria-hidden="true">❤</span>
               </h1>
               <p className="mx-auto mt-3 max-w-2xl text-balance font-display text-[clamp(1.02rem,2.3vw,1.42rem)] italic leading-relaxed text-[#ffe9e3]/90 text-shadow-strong">

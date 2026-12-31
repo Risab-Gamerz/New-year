@@ -29,10 +29,10 @@ export default function FinaleOverlay({ stage, onContinue }) {
             initial={{ opacity: 0, scale: 0.72, y: 26, filter: 'blur(12px)' }}
             animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            aria-label="Chandrani loves Risab"
+            aria-label="Risab loves Chandrani"
           >
             <span className="grand-title" aria-hidden="true">
-              CHANDRANI
+              RISAB
             </span>
             <span
               className="heart-beat inline-block text-[0.62em] leading-none"
@@ -42,7 +42,7 @@ export default function FinaleOverlay({ stage, onContinue }) {
               ❤️
             </span>
             <span className="grand-title" aria-hidden="true">
-              RISAB
+              CHANDRANI
             </span>
           </motion.h1>
 

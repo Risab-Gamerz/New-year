@@ -334,7 +334,7 @@ export default function Story3D({ chapter, reduced, config }) {
             anchorY="middle"
             raycast={() => null}
           >
-            {compact ? 'Chandrani\n& Risab' : 'Chandrani & Risab'}
+            {compact ? 'Risab\n& Chandrani' : 'Risab & Chandrani'}
           </Text>
         </group>
       </group>

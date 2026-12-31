@@ -63,29 +63,32 @@ function CameraRig({ phase, storyChapter, finaleStage, dateStage, dateRef, reduc
       const ease = progress * progress * (3 - 2 * progress);
       const coupleZ = THREE.MathUtils.lerp(DATE_WALK_START_Z, DATE_WALK_END_Z, ease);
       if (dateStage === 0) {
-        px = compactDate ? 0.32 : 0.75;
-        py = 1.34;
-        pz = DATE_WALK_START_Z + (compactDate ? 2.9 : 2.45);
+        // Stand on the sea side, facing the couple with the lit pier behind them.
+        px = compactDate ? 0.2 : 0.5;
+        py = 1.26;
+        pz = DATE_WALK_START_Z - (compactDate ? 4.3 : 3.6);
         lx = 0;
-        ly = 1.06;
+        ly = 1.0;
         lz = DATE_WALK_START_Z;
-        parallax = 0.06;
+        parallax = 0.05;
       } else if (dateStage === 1) {
-        px = compactDate ? 0.4 : 1.0;
-        py = compactDate ? 2.2 : 2.1;
-        pz = coupleZ + (compactDate ? 5.4 : 5.0);
+        // Retreat in front of them so their faces stay in view while they walk.
+        px = compactDate ? 0.2 : 0.5;
+        py = 1.3;
+        pz = coupleZ - (compactDate ? 4.3 : 3.6);
         lx = 0;
-        ly = 1.55;
-        lz = coupleZ - 8;
-        parallax = 0.1;
+        ly = 1.0;
+        lz = coupleZ;
+        parallax = 0.04;
       } else {
-        px = compactDate ? 0.9 : 2.0;
-        py = compactDate ? 2.15 : 2.0;
-        pz = coupleZ + (compactDate ? 6.2 : 5.0);
-        lx = compactDate ? 0.2 : 0.5;
-        ly = compactDate ? 3.9 : 3.6;
-        lz = -26;
-        parallax = 0.12;
+        // Glide behind them and look out to the sea and the fireworks.
+        px = compactDate ? 0.3 : 1.6;
+        py = compactDate ? 2.15 : 2.1;
+        pz = coupleZ + 5.8;
+        lx = compactDate ? 0.1 : 0.5;
+        ly = 1.9;
+        lz = -32;
+        parallax = 0.1;
       }
     } else if (phase === 'finale') {
       px = 0;
@@ -201,8 +204,10 @@ export default function Experience({
       {config.bloom ? (
         <EffectComposer multisampling={0}>
           <Bloom
-            intensity={0.68}
-            luminanceThreshold={0.3}
+            // Real photos are bright, so the gallery gets a much lighter bloom
+            // to keep faces crisp and true to colour.
+            intensity={phase === 'memories' ? 0.2 : 0.68}
+            luminanceThreshold={phase === 'memories' ? 0.62 : 0.3}
             luminanceSmoothing={0.35}
             mipmapBlur
             radius={0.62}

@@ -4,11 +4,34 @@ import { RoundedBox, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { PHOTOS } from '../../../lib/constants';
 
-function PhotoFrame({ index, texture, base, compact, reduced, onOpen }) {
+// Size the frame from the photo's own aspect ratio so portrait and landscape
+// photos both show in full, with the same rose-gold border around them.
+function frameDims(aspect = 1.51) {
+  const safe = Math.min(1.6, Math.max(0.6, aspect));
+  let photoH = 1.28;
+  let photoW = photoH * safe;
+  if (safe >= 1.15) {
+    photoH = 1.1;
+    photoW = Math.min(1.8, photoH * safe);
+  }
+  return {
+    photoW,
+    photoH,
+    matW: photoW + 0.06,
+    matH: photoH + 0.04,
+    frameW: photoW + 0.28,
+    frameH: photoH + 0.28,
+    shadowW: photoW + 0.59,
+    shadowH: photoH + 0.58,
+  };
+}
+
+function PhotoFrame({ index, texture, base, aspect, compact, reduced, onOpen }) {
   const outerRef = useRef(null);
   const innerRef = useRef(null);
   const hoveredRef = useRef(false);
   const scale = compact ? 0.72 : 1;
+  const dims = useMemo(() => frameDims(aspect), [aspect]);
 
   useEffect(
     () => () => {
@@ -72,12 +95,12 @@ function PhotoFrame({ index, texture, base, compact, reduced, onOpen }) {
       >
         {/* Soft depth shadow behind the frame */}
         <mesh position={[0, -0.07, -0.1]} raycast={() => null}>
-          <planeGeometry args={[2.25, 1.68]} />
+          <planeGeometry args={[dims.shadowW, dims.shadowH]} />
           <meshBasicMaterial color="#010006" transparent opacity={0.45} depthWrite={false} />
         </mesh>
 
         {/* Rose-gold picture frame */}
-        <RoundedBox args={[1.94, 1.38, 0.1]} radius={0.07} smoothness={4} castShadow receiveShadow>
+        <RoundedBox args={[dims.frameW, dims.frameH, 0.1]} radius={0.07} smoothness={4} castShadow receiveShadow>
           <meshStandardMaterial
             color="#e2a871"
             metalness={0.62}
@@ -89,29 +112,20 @@ function PhotoFrame({ index, texture, base, compact, reduced, onOpen }) {
 
         {/* A slim inner gold line */}
         <mesh position={[0, 0, 0.052]} raycast={() => null}>
-          <planeGeometry args={[1.72, 1.14]} />
+          <planeGeometry args={[dims.matW, dims.matH]} />
           <meshBasicMaterial color="#ffe3bd" transparent opacity={0.95} />
         </mesh>
 
         {/* The photograph */}
         <mesh position={[0, 0, 0.054]} raycast={() => null}>
-          <planeGeometry args={[1.66, 1.1]} />
+          <planeGeometry args={[dims.photoW, dims.photoH]} />
           <meshBasicMaterial map={texture} toneMapped={false} />
         </mesh>
 
-        {/* Subtle glass sheen */}
+        {/* Very soft glass sheen, kept light so the photos stay sharp and true to colour */}
         <mesh position={[0, 0, 0.058]} raycast={() => null}>
-          <planeGeometry args={[1.66, 1.1]} />
-          <meshPhysicalMaterial
-            color="#ffffff"
-            transparent
-            opacity={0.07}
-            roughness={0.08}
-            metalness={0}
-            clearcoat={1}
-            clearcoatRoughness={0.05}
-            depthWrite={false}
-          />
+          <planeGeometry args={[dims.photoW, dims.photoH]} />
+          <meshBasicMaterial color="#ffe9de" transparent opacity={0.035} depthWrite={false} />
         </mesh>
       </group>
     </group>
@@ -172,6 +186,7 @@ export default function Memories3D({ reduced, onOpenPhoto }) {
           key={index}
           index={index}
           texture={textureList[index] || textureList[0]}
+          aspect={PHOTOS[index]?.aspect}
           base={base}
           compact={compact}
           reduced={reduced}

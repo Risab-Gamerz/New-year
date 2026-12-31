@@ -1,12 +1,14 @@
 import { assetUrl } from './assetUrl';
 
+// `aspect` is width / height of each real photo, so the 3D frames fit the
+// picture instead of cropping it. Update it if you replace a photo.
 export const PHOTOS = [
-  { src: assetUrl('/images/photo1.jpg'), caption: 'Little moments, endless memories.' },
-  { src: assetUrl('/images/photo2.jpg'), caption: 'Every picture has a story.' },
-  { src: assetUrl('/images/photo3.jpg'), caption: 'Some memories deserve to last forever.' },
-  { src: assetUrl('/images/photo4.jpg'), caption: 'With you, ordinary days feel like magic.' },
-  { src: assetUrl('/images/photo5.jpg'), caption: 'My favourite place is right beside you.' },
-  { src: assetUrl('/images/photo6.jpg'), caption: "Here's to a thousand more moments." },
+  { src: assetUrl('/images/photo1.jpg'), aspect: 960 / 1114, caption: 'Little moments, endless memories.' },
+  { src: assetUrl('/images/photo2.jpg'), aspect: 1600 / 1200, caption: 'Every picture has a story.' },
+  { src: assetUrl('/images/photo3.jpg'), aspect: 1200 / 1600, caption: 'Some memories deserve to last forever.' },
+  { src: assetUrl('/images/photo4.jpg'), aspect: 1200 / 1600, caption: 'With you, ordinary days feel like magic.' },
+  { src: assetUrl('/images/photo5.jpg'), aspect: 1200 / 1600, caption: 'My favourite place is right beside you.' },
+  { src: assetUrl('/images/photo6.jpg'), aspect: 1086 / 1448, caption: "Here's to a thousand more moments." },
 ];
 
 export const STAR_MESSAGES = [

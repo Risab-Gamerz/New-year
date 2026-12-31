@@ -5,7 +5,7 @@ A cinematic, interactive 3D New Year 2027 surprise from **Risab** to **Chandrani
 It is built as a directed journey, not a long scrolling page:
 
 1. **The Mystery** – stars wake up, two glowing particles find each other, and a 3D heart invites her in.
-2. **Our Story** – 24 April and 1 July, with two stars, a growing galaxy and a golden thread that reveals **Chandrani & Risab** in 3D type.
+2. **Our Story** – 24 April and 1 July, with two stars, a growing galaxy and a golden thread that reveals **Risab & Chandrani** in 3D type.
 3. **Our Memories** – six floating 3D photo frames with tilt, hover, click-to-open lightbox and captions.
 4. **Our Song** – a floating music player and an audio-reactive crystal orb with a circular visualizer.
 5. **A Letter for Chenu** – a 3D envelope with a golden heart seal that opens into the handwritten letter.
@@ -62,7 +62,7 @@ Notes:
 
 ## Add your real photos
 
-Replace these six files, keeping the same names and aspect ratio (3:2 works best):
+The six real photos from `pics/` are now in the gallery. They keep their own shape (portrait or landscape), and the 3D frames and the 2D gallery fit each photo instead of cropping it. To change a photo, replace the file and, if its shape is different, update the `aspect` value (width / height) for that photo in `PHOTOS` inside `src/lib/constants.js`:
 
 ```
 public/images/photo1.jpg
@@ -73,13 +73,7 @@ public/images/photo5.jpg
 public/images/photo6.jpg
 ```
 
-The current files are elegant placeholders, not generated photos of you. To change a caption, edit `PHOTOS` in `src/lib/constants.js`.
-
-The placeholders can be regenerated with:
-
-```bash
-python scripts/make_placeholders.py
-```
+To change a caption, edit `PHOTOS` in `src/lib/constants.js`. The original `pics/` folder stays in the repository for reference; the site loads the optimised copies from `public/images/`.
 
 ## Add the song
 
