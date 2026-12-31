@@ -171,8 +171,9 @@
     font-size: 0.7rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    background: rgba(20, 10, 42, 0.5);
-    border: 1px solid rgba(255, 214, 190, 0.24);
+    background: rgba(20, 10, 42, 0.68);
+    border: 1px solid rgba(255, 214, 190, 0.42);
+    color: #fff1e8;
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
@@ -581,7 +582,9 @@
   align-items: center;
   justify-content: flex-end;
   text-align: center;
-  padding: 0 1.25rem calc(env(safe-area-inset-bottom, 0px) + 6.7rem);
+  /* Leave room for the floating player (~96px tall + bottom offset) so the
+     Next button and hint never tuck underneath it on phones. */
+  padding: 0 1.25rem calc(env(safe-area-inset-bottom, 0px) + 7.6rem);
 }
 
 .music-content {
@@ -646,9 +649,52 @@
   color: rgba(255, 224, 210, 0.55);
 }
 
+@media (max-width: 639px) {
+  .music-cta {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+  }
+
+  .music-cta .btn-primary,
+  .music-cta .btn-quiet {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.8rem 0.55rem;
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .music-cta .btn-quiet {
+    padding-inline: 0.45rem;
+    font-size: 0.6rem;
+    background: rgba(27, 13, 54, 0.78);
+    border-color: rgba(255, 222, 196, 0.5);
+    color: #fff3ea;
+    box-shadow: 0 8px 24px rgba(3, 1, 12, 0.45);
+  }
+}
+
+@media (max-width: 359px) {
+  .music-cta {
+    gap: 0.35rem;
+  }
+
+  .music-cta .btn-primary,
+  .music-cta .btn-quiet {
+    padding-inline: 0.3rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.03em;
+  }
+}
+
 @media (max-height: 760px) and (max-aspect-ratio: 144 / 100) {
   .music-overlay {
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.4rem);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 4.4rem);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 7.6rem);
   }
 
   .music-title {
