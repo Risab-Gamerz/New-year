@@ -198,7 +198,7 @@ export default function LetterOverlay({
 
               <div className="letter-footer relative z-10 flex flex-col items-center justify-center gap-2 px-4 py-3.5 sm:flex-row sm:gap-4 sm:py-4">
                 <button type="button" className="btn-primary !px-6 !py-3" onClick={onContinue} data-testid="letter-continue">
-                  Continue to the finale <span aria-hidden="true">→</span>
+                  Continue to our date <span aria-hidden="true">→</span>
                 </button>
                 <button type="button" className="letter-link text-[0.64rem] font-semibold uppercase tracking-[0.2em]" onClick={onClose}>
                   Fold the letter

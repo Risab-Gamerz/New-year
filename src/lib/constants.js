@@ -31,6 +31,7 @@ export const NAV_ITEMS = [
   { id: 'memories', label: 'Our Memories' },
   { id: 'music', label: 'Our Song' },
   { id: 'letter', label: 'A Letter' },
+  { id: 'date', label: 'Our Date' },
   { id: 'finale', label: 'Our Forever' },
 ];
 

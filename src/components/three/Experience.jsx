@@ -11,13 +11,15 @@ import Music3D from './scenes/Music3D';
 import Letter3D from './scenes/Letter3D';
 import Finale3D from './scenes/Finale3D';
 import Secret3D from './scenes/Secret3D';
+import Date3D, { DATE_WALK_START_Z, DATE_WALK_END_Z } from './scenes/Date3D';
 
-function CameraRig({ phase, storyChapter, finaleStage, reduced }) {
+function CameraRig({ phase, storyChapter, finaleStage, dateStage, dateRef, reduced }) {
   const { camera, size } = useThree();
   const aspect = size.width / Math.max(1, size.height);
   const compactFinale = aspect < 0.8 || size.width < 640;
   const compactMemories = size.width < 900 || aspect < 0.9;
   const compactLetter = size.width < 900 || aspect < 0.9;
+  const compactDate = aspect < 0.85 || size.width < 720;
   const wideMusic =
     size.width >= 1280 ||
     (size.width >= 1000 && aspect >= 1.45) ||
@@ -56,6 +58,35 @@ function CameraRig({ phase, storyChapter, finaleStage, reduced }) {
       pz = compactLetter ? 6.7 : 6.6;
       ly = 0.02;
       parallax = 0.05;
+    } else if (phase === 'date') {
+      const progress = dateRef?.current?.progress ?? 0;
+      const ease = progress * progress * (3 - 2 * progress);
+      const coupleZ = THREE.MathUtils.lerp(DATE_WALK_START_Z, DATE_WALK_END_Z, ease);
+      if (dateStage === 0) {
+        px = compactDate ? 0.32 : 0.75;
+        py = 1.34;
+        pz = DATE_WALK_START_Z + (compactDate ? 2.9 : 2.45);
+        lx = 0;
+        ly = 1.06;
+        lz = DATE_WALK_START_Z;
+        parallax = 0.06;
+      } else if (dateStage === 1) {
+        px = compactDate ? 0.4 : 1.0;
+        py = compactDate ? 2.2 : 2.1;
+        pz = coupleZ + (compactDate ? 5.4 : 5.0);
+        lx = 0;
+        ly = 1.55;
+        lz = coupleZ - 8;
+        parallax = 0.1;
+      } else {
+        px = compactDate ? 0.9 : 2.0;
+        py = compactDate ? 2.15 : 2.0;
+        pz = coupleZ + (compactDate ? 6.2 : 5.0);
+        lx = compactDate ? 0.2 : 0.5;
+        ly = compactDate ? 3.9 : 3.6;
+        lz = -26;
+        parallax = 0.12;
+      }
     } else if (phase === 'finale') {
       px = 0;
       py = compactFinale ? 0.42 : 0.45;
@@ -99,6 +130,8 @@ export default function Experience({
   config,
   storyChapter,
   finaleStage,
+  dateStage,
+  onDateArrived,
   openingStep,
   reduced,
   audioLevelsRef,
@@ -112,11 +145,19 @@ export default function Experience({
   compact,
 }) {
   const interactiveStars = phase !== 'intro' && phase !== 'loading';
+  const dateRef = useRef({ progress: 0 });
 
   return (
     <>
       <color attach="background" args={['#03010c']} />
-      <CameraRig phase={phase} storyChapter={storyChapter} finaleStage={finaleStage} reduced={reduced} />
+      <CameraRig
+        phase={phase}
+        storyChapter={storyChapter}
+        finaleStage={finaleStage}
+        dateStage={dateStage}
+        dateRef={dateRef}
+        reduced={reduced}
+      />
       <Backdrop
         phase={phase}
         config={config}
@@ -139,6 +180,16 @@ export default function Experience({
         )}
 
         {phase === 'letter' && <Letter3D openSignal={letterSignal} onOpened={onEnvelopeOpened} reduced={reduced} />}
+
+        {phase === 'date' && (
+          <Date3D
+            stage={dateStage}
+            config={config}
+            reduced={reduced}
+            dateRef={dateRef}
+            onArrived={onDateArrived}
+          />
+        )}
 
         {phase === 'finale' && (
           <Finale3D stage={finaleStage} config={config} reduced={reduced} onHeartPoke={onHeartPoke} />

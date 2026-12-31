@@ -156,6 +156,20 @@ export default function Fallback2D({ audio }) {
           </article>
         </section>
 
+        {/* Date night */}
+        <section className="py-16 sm:py-24">
+          <SectionTitle kicker="A date with me" title="Fireworks by the sea" script />
+          <div className="glass-panel mx-auto max-w-2xl rounded-3xl px-6 py-9 text-center sm:px-10">
+            <p className="font-display text-[clamp(1.1rem,2.6vw,1.45rem)] italic leading-relaxed text-[#ffe9e3]/90">
+              Take my hand, Chenu. Let us walk by the water on a lantern-lit pier, far from the noise, where the sky is ours.
+              Then look up, and we will watch the fireworks welcome 2027 together.
+            </p>
+            <p className="mt-5 font-script text-[clamp(2rem,5vw,3rem)] leading-tight script-gradient">
+              Just you, me, and the sky <span aria-hidden="true">❤</span>
+            </p>
+          </div>
+        </section>
+
         {/* Finale */}
         <section className="flex min-h-[80dvh] flex-col items-center justify-center py-16 text-center">
           <p className="font-cinzel text-[clamp(1.5rem,5.2vw,4rem)] font-extrabold leading-tight tracking-[0.06em] title-gradient drop-shadow-[0_10px_28px_rgba(255,62,128,0.5)]">

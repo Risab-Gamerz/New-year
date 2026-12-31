@@ -17,6 +17,7 @@ import StoryOverlay from './components/scenes/StoryOverlay';
 import MemoriesOverlay from './components/scenes/MemoriesOverlay';
 import MusicOverlay from './components/scenes/MusicOverlay';
 import LetterOverlay from './components/scenes/LetterOverlay';
+import DateOverlay from './components/scenes/DateOverlay';
 import FinaleOverlay from './components/scenes/FinaleOverlay';
 import SecretOverlay from './components/scenes/SecretOverlay';
 
@@ -26,8 +27,8 @@ import { getInitialQuality, nextLowerQuality, QUALITY_PRESETS } from './lib/qual
 import { useAudio } from './lib/useAudio';
 import { useUniversePreload } from './lib/usePreload';
 
-const TOPBAR_PHASES = ['story', 'memories', 'music', 'letter'];
-const PLAYER_PHASES = ['story', 'memories', 'music', 'letter'];
+const TOPBAR_PHASES = ['story', 'memories', 'music', 'letter', 'date'];
+const PLAYER_PHASES = ['story', 'memories', 'music', 'letter', 'date'];
 
 const FINALE_SCHEDULE_NORMAL = [
   [0, 0],
@@ -66,6 +67,7 @@ export default function App() {
 
   const [storyChapter, setStoryChapter] = useState(0);
   const [finaleStage, setFinaleStage] = useState(0);
+  const [dateStage, setDateStage] = useState(0);
   const [openingStep, setOpeningStep] = useState(0);
   const [openingRun, setOpeningRun] = useState(0);
   const [veil, setVeil] = useState(false);
@@ -126,6 +128,7 @@ export default function App() {
         setToast(null);
         setStoryChapter(0);
         if (next === 'finale') setFinaleStage(0);
+        if (next === 'date') setDateStage(0);
         if (next === 'letter') {
           setLetterOpened(false);
           setEnvelopeOpened(false);
@@ -175,6 +178,19 @@ export default function App() {
     return () => timers.forEach((id) => window.clearTimeout(id));
   }, [phase, reduced]);
 
+  // Date night: arrive at the pier, let the fireworks start, then show the words.
+  useEffect(() => {
+    if (phase !== 'date' || dateStage !== 2) return undefined;
+    const timers = [
+      window.setTimeout(() => setDateStage((current) => Math.max(current, 3)), reduced ? 700 : 1700),
+      window.setTimeout(() => setDateStage((current) => Math.max(current, 4)), reduced ? 1500 : 4200),
+    ];
+    return () => timers.forEach((id) => window.clearTimeout(id));
+  }, [phase, dateStage, reduced]);
+
+  const handleDateStart = useCallback(() => setDateStage((current) => Math.max(current, 1)), []);
+  const handleDateArrived = useCallback(() => setDateStage((current) => (current < 2 ? 2 : current)), []);
+
   const handleHeartPoke = useCallback(() => {
     const line = HEART_POKE_LINES[pokeLineRef.current % HEART_POKE_LINES.length];
     pokeLineRef.current += 1;
@@ -221,6 +237,7 @@ export default function App() {
   const goToMemories = useCallback(() => transitionTo('memories'), [transitionTo]);
   const goToMusic = useCallback(() => transitionTo('music'), [transitionTo]);
   const goToLetter = useCallback(() => transitionTo('letter'), [transitionTo]);
+  const goToDate = useCallback(() => transitionTo('date'), [transitionTo]);
   const goToFinale = useCallback(() => transitionTo('finale'), [transitionTo]);
   const goToSecret = useCallback(() => transitionTo('secret'), [transitionTo]);
   const handleNavigate = useCallback(
@@ -272,6 +289,8 @@ export default function App() {
                 quality={quality}
                 storyChapter={storyChapter}
                 finaleStage={finaleStage}
+                dateStage={dateStage}
+                onDateArrived={handleDateArrived}
                 openingStep={openingStep}
                 reduced={reduced}
                 audioLevelsRef={audio.levelsRef}
@@ -350,9 +369,18 @@ export default function App() {
             onRequestOpen={handleRequestOpen}
             onOpened={handleEnvelopeOpened}
             onClose={handleCloseLetter}
-            onContinue={goToFinale}
+            onContinue={goToDate}
           />
         )}
+
+        {/* Date night: a walk on the pier and fireworks over the sea */}
+        <AnimatePresence>
+          {phase === 'date' && (
+            <motion.div key="date" {...sceneFade}>
+              <DateOverlay stage={dateStage} onStart={handleDateStart} onContinue={goToFinale} />
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Grand finale */}
         <AnimatePresence>
