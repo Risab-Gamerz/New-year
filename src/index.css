@@ -348,6 +348,19 @@
     linear-gradient(180deg, rgba(3, 1, 10, 0.42) 0%, transparent 20%, transparent 74%, rgba(3, 1, 10, 0.55) 100%);
 }
 
+/* Gradient text is painted only inside the element's box. Great Vibes has
+   very tall capitals and swashes, so tight line-heights and centered
+   shrink-wrapped boxes cut the tops and edges of letters. Keep the rule
+   outside the utilities layer so it wins over `leading-*` classes. */
+.script-gradient {
+  line-height: 1.3;
+  padding-inline: 0.06em;
+}
+
+.title-gradient {
+  padding-inline: 0.04em;
+}
+
 /* Small CSS heart used in text and buttons */
 .heart-beat {
   display: inline-block;
@@ -581,7 +594,7 @@
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 600;
   font-size: clamp(3.2rem, 9vw, 7rem);
-  line-height: 0.9;
+  line-height: 1;
 }
 
 .music-artist {

@@ -44,7 +44,7 @@ export default function LoadingScreen({ progress }) {
 
       <div className="relative z-10 flex w-full max-w-md flex-col items-center">
         <p className="kicker mb-5 opacity-80">For Chenu, with love</p>
-        <h1 className="font-script text-[clamp(3.1rem,11vw,5.4rem)] leading-[0.95] script-gradient drop-shadow-[0_10px_40px_rgba(255,80,145,0.35)]">
+        <h1 className="font-script text-[clamp(3.1rem,11vw,5.4rem)] leading-[1.3] script-gradient drop-shadow-[0_10px_40px_rgba(255,80,145,0.35)]">
           A little universe
         </h1>
         <p className="mt-3 font-display text-[clamp(1.15rem,3.6vw,1.6rem)] italic tracking-wide text-[#ffe1d6]/85">

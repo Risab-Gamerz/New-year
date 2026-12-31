@@ -179,14 +179,16 @@ export default function App() {
   }, [phase, reduced]);
 
   // Date night: arrive at the pier, let the fireworks start, then show the words.
+  // Keep the timers alive when the stage moves from 2 to 3 so stage 4 still arrives.
+  const dateArrived = dateStage >= 2;
   useEffect(() => {
-    if (phase !== 'date' || dateStage !== 2) return undefined;
+    if (phase !== 'date' || !dateArrived) return undefined;
     const timers = [
       window.setTimeout(() => setDateStage((current) => Math.max(current, 3)), reduced ? 700 : 1700),
       window.setTimeout(() => setDateStage((current) => Math.max(current, 4)), reduced ? 1500 : 4200),
     ];
     return () => timers.forEach((id) => window.clearTimeout(id));
-  }, [phase, dateStage, reduced]);
+  }, [phase, dateArrived, reduced]);
 
   const handleDateStart = useCallback(() => setDateStage((current) => Math.max(current, 1)), []);
   const handleDateArrived = useCallback(() => setDateStage((current) => (current < 2 ? 2 : current)), []);

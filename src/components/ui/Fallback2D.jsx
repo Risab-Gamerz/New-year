@@ -9,7 +9,7 @@ function SectionTitle({ kicker, title, script = false }) {
       <h2
         className={`mt-2 ${
           script
-            ? 'font-script text-[clamp(2.6rem,7vw,4.6rem)] leading-tight script-gradient'
+            ? 'font-script text-[clamp(2.6rem,7vw,4.6rem)] leading-[1.3] script-gradient'
             : 'font-display text-[clamp(1.9rem,4.6vw,3.2rem)] font-semibold leading-tight title-gradient'
         }`}
       >
@@ -45,7 +45,7 @@ export default function Fallback2D({ audio }) {
         {/* Opening */}
         <section className="flex min-h-[86dvh] flex-col items-center justify-center text-center">
           <p className="kicker">A little universe for Chenu</p>
-          <h1 className="mt-5 font-script text-[clamp(3.3rem,12vw,7rem)] leading-[0.95] script-gradient drop-shadow-[0_12px_40px_rgba(255,80,145,0.35)]">
+          <h1 className="mt-5 font-script text-[clamp(3.3rem,12vw,7rem)] leading-[1.3] script-gradient drop-shadow-[0_12px_40px_rgba(255,80,145,0.35)]">
             Hey Chenu...
           </h1>
           <p className="mt-5 max-w-2xl font-display text-[clamp(1.35rem,3.6vw,2.3rem)] italic leading-snug text-[#fff0e8]/95">
@@ -164,7 +164,7 @@ export default function Fallback2D({ audio }) {
               Take my hand, Chenu. Let us walk by the water on a lantern-lit pier, far from the noise, where the sky is ours.
               Then look up, and we will watch the fireworks welcome 2027 together.
             </p>
-            <p className="mt-5 font-script text-[clamp(2rem,5vw,3rem)] leading-tight script-gradient">
+            <p className="mt-5 font-script text-[clamp(2rem,5vw,3rem)] leading-[1.3] script-gradient">
               Just you, me, and the sky <span aria-hidden="true">❤</span>
             </p>
           </div>
@@ -185,11 +185,11 @@ export default function Fallback2D({ audio }) {
           <p className="mt-5 max-w-3xl font-display text-[clamp(1.4rem,3.4vw,2.4rem)] font-medium leading-snug text-[#fff2ec]">
             No matter how many new years come and go, I hope we keep creating beautiful reasons to smile together.
           </p>
-          <p className="mt-5 font-script text-[clamp(2.2rem,5vw,3.4rem)] leading-tight script-gradient">
+          <p className="mt-5 font-script text-[clamp(2.2rem,5vw,3.4rem)] leading-[1.3] script-gradient">
             You&apos;re one of my favourite chapters.
           </p>
           <p className="mt-5 font-display text-[1.05rem] italic text-[#ffe3d8]/85">Forever yours,</p>
-          <p className="flex items-center gap-2 font-script text-[clamp(2.3rem,5vw,3.2rem)] leading-tight script-gradient">
+          <p className="flex items-center gap-2 font-script text-[clamp(2.3rem,5vw,3.2rem)] leading-[1.3] script-gradient">
             Risab <span className="heart-beat text-[0.8em]">❤</span>
           </p>
           <button type="button" className="btn-quiet mt-8" onClick={replay}>

@@ -54,7 +54,7 @@ export default function LetterOverlay({
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="kicker text-shadow-strong">Sealed with love</p>
-            <h1 className="mt-1 font-script text-[clamp(2.6rem,8vw,5.6rem)] leading-[1.02] script-gradient drop-shadow-[0_12px_40px_rgba(255,80,140,0.38)]">
+            <h1 className="mt-1 font-script text-[clamp(2.6rem,8vw,5.6rem)] leading-[1.3] script-gradient drop-shadow-[0_12px_40px_rgba(255,80,140,0.38)]">
               A letter for my Chenu...
             </h1>
           </motion.div>

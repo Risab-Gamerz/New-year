@@ -34,7 +34,7 @@ export default function SecretOverlay({ reduced, onReplay }) {
             exit={{ opacity: 0, y: -14, filter: 'blur(8px)' }}
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           >
-            <h2 className="font-script text-[clamp(2.7rem,8vw,6rem)] leading-[1.05] script-gradient drop-shadow-[0_12px_40px_rgba(255,80,145,0.35)]">
+            <h2 className="font-script text-[clamp(2.7rem,8vw,6rem)] leading-[1.3] script-gradient drop-shadow-[0_12px_40px_rgba(255,80,145,0.35)]">
               One last thing, Chenu...
             </h2>
           </motion.div>
@@ -61,13 +61,13 @@ export default function SecretOverlay({ reduced, onReplay }) {
               </motion.p>
               <motion.p
                 variants={item}
-                className="mt-4 font-script text-[clamp(1.9rem,4.6vw,3.3rem)] leading-tight script-gradient drop-shadow-[0_8px_26px_rgba(255,80,145,0.3)] sm:mt-5"
+                className="mt-4 font-script text-[clamp(1.9rem,4.6vw,3.3rem)] leading-[1.3] script-gradient drop-shadow-[0_8px_26px_rgba(255,80,145,0.3)] sm:mt-5"
               >
                 You&apos;re one of my favourite chapters.
               </motion.p>
               <motion.div variants={item} className="mt-4 flex flex-col items-center gap-0.5 sm:mt-5">
                 <p className="font-display text-[clamp(1rem,2vw,1.25rem)] italic text-[#ffe3d8]/85">Forever yours,</p>
-                <p className="flex items-center gap-2 font-script text-[clamp(2.1rem,4.6vw,3.1rem)] leading-tight script-gradient">
+                <p className="flex items-center gap-2 font-script text-[clamp(2.1rem,4.6vw,3.1rem)] leading-[1.3] script-gradient">
                   Risab
                   <span
                     className="heart-beat text-[0.78em] leading-none"

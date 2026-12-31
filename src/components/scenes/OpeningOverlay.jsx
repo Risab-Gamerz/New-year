@@ -66,7 +66,7 @@ export default function OpeningOverlay({ runId, reduced, onEnter, onStepChange }
       <motion.p
         key="line-3"
         {...lineMotion}
-        className="font-script text-[clamp(4rem,14vw,9rem)] leading-[0.95] script-gradient drop-shadow-[0_14px_44px_rgba(255,80,145,0.4)]"
+        className="font-script text-[clamp(4rem,14vw,9rem)] leading-[1.3] script-gradient drop-shadow-[0_14px_44px_rgba(255,80,145,0.4)]"
       >
         Hey Chenu...
       </motion.p>
@@ -124,7 +124,7 @@ export default function OpeningOverlay({ runId, reduced, onEnter, onStepChange }
             transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="kicker intro-eyebrow mb-3">A little universe for Chenu</p>
-            <p className="intro-secondary font-script text-[clamp(2.4rem,6vw,3.8rem)] leading-none script-gradient drop-shadow-[0_10px_30px_rgba(255,80,145,0.4)]">
+            <p className="intro-secondary font-script text-[clamp(2.4rem,6vw,3.8rem)] leading-[1.3] script-gradient drop-shadow-[0_10px_30px_rgba(255,80,145,0.4)]">
               Hey Chenu...
             </p>
             <p className="mt-2 max-w-xl font-display text-[clamp(1.2rem,3.2vw,1.9rem)] font-medium leading-snug text-[#fff0e8]/95 text-shadow-strong">
