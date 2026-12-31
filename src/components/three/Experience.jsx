@@ -1,0 +1,166 @@
+import { Suspense, useMemo, useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { PerformanceMonitor } from '@react-three/drei';
+import { Bloom, EffectComposer, Vignette } from '@react-three/postprocessing';
+import * as THREE from 'three';
+import Backdrop from './Backdrop';
+import Opening3D from './scenes/Opening3D';
+import Story3D from './scenes/Story3D';
+import Memories3D from './scenes/Memories3D';
+import Music3D from './scenes/Music3D';
+import Letter3D from './scenes/Letter3D';
+import Finale3D from './scenes/Finale3D';
+import Secret3D from './scenes/Secret3D';
+
+function CameraRig({ phase, storyChapter, finaleStage, reduced }) {
+  const { camera, size } = useThree();
+  const aspect = size.width / Math.max(1, size.height);
+  const compactFinale = aspect < 0.8 || size.width < 640;
+  const compactMemories = size.width < 900 || aspect < 0.9;
+  const compactLetter = size.width < 900 || aspect < 0.9;
+  const wideMusic =
+    size.width >= 1280 ||
+    (size.width >= 1000 && aspect >= 1.45) ||
+    (size.width >= 640 && aspect >= 1.4 && size.height <= 560);
+
+  const desired = useMemo(() => new THREE.Vector3(), []);
+  const lookAt = useRef(new THREE.Vector3(0, 0, 0));
+  const lookTarget = useMemo(() => new THREE.Vector3(), []);
+
+  useFrame((state, delta) => {
+    const dt = Math.min(0.05, delta);
+    let px = 0;
+    let py = 0;
+    let pz = 10;
+    let lx = 0;
+    let ly = 0;
+    let lz = 0;
+    let parallax = 0.12;
+
+    if (phase === 'story') {
+      px = 0;
+      py = 0;
+      pz = 10;
+    } else if (phase === 'memories') {
+      px = 0;
+      py = 0;
+      pz = compactMemories ? 11.8 : aspect < 1.55 ? 10.6 : 9.2;
+    } else if (phase === 'music') {
+      px = 0;
+      py = 0.05;
+      pz = wideMusic ? 8.8 : 9.5;
+      ly = 0.05;
+    } else if (phase === 'letter') {
+      px = 0;
+      py = 0.02;
+      pz = compactLetter ? 6.7 : 6.6;
+      ly = 0.02;
+      parallax = 0.05;
+    } else if (phase === 'finale') {
+      px = 0;
+      py = compactFinale ? 0.42 : 0.45;
+      ly = py;
+      if (compactFinale) pz = finaleStage >= 2 ? 10.0 : finaleStage === 1 ? 10.8 : 12.6;
+      else pz = finaleStage >= 2 ? 9.6 : finaleStage === 1 ? 10.2 : 11.8;
+      parallax = 0.14;
+    } else if (phase === 'secret') {
+      px = 0;
+      py = 0.15;
+      pz = 10;
+      ly = 0.15;
+      parallax = 0.1;
+    } else {
+      // loading + intro
+      px = 0;
+      py = 0.15;
+      pz = 10;
+      ly = 0.15;
+      parallax = 0.08;
+    }
+
+    const pointer = state.pointer;
+    const pxOff = reduced || size.width < 768 ? 0 : pointer.x * parallax;
+    const pyOff = reduced || size.width < 768 ? 0 : pointer.y * parallax * 0.45;
+    desired.set(px + pxOff, py + pyOff, pz);
+    lookTarget.set(lx, ly, lz);
+
+    const posK = reduced ? 1 : 1 - Math.exp(-dt * 1.55);
+    const lookK = reduced ? 1 : 1 - Math.exp(-dt * 2.2);
+    camera.position.lerp(desired, posK);
+    lookAt.current.lerp(lookTarget, lookK);
+    camera.lookAt(lookAt.current);
+  });
+
+  return null;
+}
+
+export default function Experience({
+  phase,
+  config,
+  storyChapter,
+  finaleStage,
+  openingStep,
+  reduced,
+  audioLevelsRef,
+  audioPlaying,
+  letterSignal,
+  onStarSelect,
+  onHeartPoke,
+  onOpenPhoto,
+  onEnvelopeOpened,
+  onDecline,
+  compact,
+}) {
+  const interactiveStars = phase !== 'intro' && phase !== 'loading';
+
+  return (
+    <>
+      <color attach="background" args={['#03010c']} />
+      <CameraRig phase={phase} storyChapter={storyChapter} finaleStage={finaleStage} reduced={reduced} />
+      <Backdrop
+        phase={phase}
+        config={config}
+        onStarSelect={onStarSelect}
+        reduced={reduced}
+        interactive={interactiveStars}
+      />
+
+      <Suspense fallback={null}>
+        {(phase === 'intro' || phase === 'loading') && (
+          <Opening3D step={openingStep} reduced={reduced} onHeartPoke={onHeartPoke} />
+        )}
+
+        {phase === 'story' && <Story3D chapter={storyChapter} reduced={reduced} config={config} />}
+
+        {phase === 'memories' && <Memories3D reduced={reduced} onOpenPhoto={onOpenPhoto} />}
+
+        {phase === 'music' && (
+          <Music3D levelsRef={audioLevelsRef} reduced={reduced} low={!config.bloom} playing={audioPlaying} />
+        )}
+
+        {phase === 'letter' && <Letter3D openSignal={letterSignal} onOpened={onEnvelopeOpened} reduced={reduced} />}
+
+        {phase === 'finale' && (
+          <Finale3D stage={finaleStage} config={config} reduced={reduced} onHeartPoke={onHeartPoke} />
+        )}
+
+        {phase === 'secret' && <Secret3D reduced={reduced} onHeartPoke={onHeartPoke} compact={compact} />}
+      </Suspense>
+
+      {config.bloom ? (
+        <EffectComposer multisampling={0}>
+          <Bloom
+            intensity={0.68}
+            luminanceThreshold={0.3}
+            luminanceSmoothing={0.35}
+            mipmapBlur
+            radius={0.62}
+          />
+          <Vignette eskil={false} offset={0.2} darkness={0.74} />
+        </EffectComposer>
+      ) : null}
+
+      <PerformanceMonitor flipflops={3} onDecline={onDecline} />
+    </>
+  );
+}
